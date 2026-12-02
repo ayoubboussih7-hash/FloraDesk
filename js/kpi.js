@@ -1,5 +1,5 @@
 export async function lesarticle() {
-    const fetc = await fetch("../data/plants.json")
+    const fetc = await fetch("./data/plants.json")
     if (!fetc.ok) {
         throw new Error("the error");
     }

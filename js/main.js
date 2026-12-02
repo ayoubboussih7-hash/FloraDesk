@@ -1,6 +1,6 @@
 // imports
 import { lesarticle } from "./kpi.js"
-import { affichercarts, afficherlenobre } from "./afficher.js"
+import { afficherlenobre, sumprimer, modifier } from "./afficher.js"
 import { filtresing } from "./filters.js"
 import { validation } from "./validation.js"
 
@@ -20,22 +20,39 @@ const expositionform = document.getElementById("expositionform")
 const prixform = document.getElementById("prixform")
 const quantiteform = document.getElementById("quantiteform")
 const urlform = document.getElementById("urlform")
+const conterner = document.getElementById("plants-container")
+const messagetext = document.getElementById("messageerror")
+const loader = document.getElementById("loader")
 
+// try catch 
 
-const datae = await lesarticle()
-const data = datae.plants
+let imodifier = null
+loader.classList.remove("hidden")
+btnaj1.disabled = true
+let data = []
+
+try {
+    const datae = await lesarticle()
+    data = datae.plants
+    await new Promise((resolve) => setTimeout(resolve, 2000))
+    btnaj1.disabled = false
+} catch (error) {
+    messagetext.classList.remove("hidden")
+    btnaj1.disabled = true
+    console.log(error)
+} finally {
+    loader.classList.add("hidden")
+}
+
 
 // lisiners
 
 btnaj1.addEventListener("click", () => {
+    fermer()
     formular.classList.remove("hidden")
 })
-btnsum.addEventListener("click", () => {
-    formular.classList.add("hidden")
-})
-btn_annuler.addEventListener("click", () => {
-    formular.classList.add("hidden")
-})
+btnsum.addEventListener("click", fermer)
+btn_annuler.addEventListener("click", fermer)
 
 // les function
 const recherche = filtresing(data)
@@ -44,9 +61,9 @@ function afficher() {
     recherche()
     afficherlenobre(data)
 }
-afficher()
-
-
+if (messagetext.classList.contains("hidden")) {
+    afficher()
+}
 // lisner 
 formplante.addEventListener("submit", (e) => {
     e.preventDefault()
@@ -62,12 +79,57 @@ formplante.addEventListener("submit", (e) => {
             price: Number(prixform.value),
             image: urlform.value.trim()
         }
-        data.push(plant)
+        if (imodifier === null) {
+            data.push(plant)
+        } else {
+            let ancienne = data.find((p) => {
+                return p.id === imodifier
+            })
+            if (!ancienne) return
+            plant.id = imodifier
+            plant.watering = ancienne.watering
+            modifier(imodifier, data, plant)
+        }
         afficher()
-        formplante.reset()
-        $("#formplante").parsley().reset()
-        formular.classList.add("hidden")
+        fermer()
     } else {
         console.log("formulaire invalid")
     }
 })
+conterner.addEventListener("click", (e) => {
+    let btn = e.target.closest("button")
+    if (!btn) return
+
+    let id = btn.dataset.id
+
+    if (btn.classList.contains("supprimer")) {
+        if (confirm("Voulez-vous supprimer cette plante ?")) {
+            sumprimer(data, id)
+            afficher()
+        }
+    } else if (btn.classList.contains("modifier")) {
+        let plant = data.find((p) => {
+            return p.id === id
+        })
+        if (!plant) return
+        imodifier = id
+        nomvalue.value = plant.name
+        scienvalue.value = plant.scientificName
+        categorieform.value = plant.category
+        expositionform.value = plant.exposition
+        prixform.value = plant.price
+        quantiteform.value = plant.quantity
+        urlform.value = plant.image
+
+        btnaj2.textContent = "Modifier"
+        formular.classList.remove("hidden")
+    }
+})
+
+function fermer() {
+    formular.classList.add("hidden")
+    formplante.reset()
+    $("#formplante").parsley().reset()
+    imodifier = null
+    btnaj2.textContent = "+ Ajouter"
+}
