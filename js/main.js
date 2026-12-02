@@ -3,7 +3,7 @@ import { lesarticle } from "./kpi.js"
 import { afficherlenobre, sumprimer, modifier } from "./afficher.js"
 import { filtresing } from "./filters.js"
 import { validation } from "./validation.js"
-
+import { meteo, ville } from "./weather.js"
 // getElements
 
 const btnaj1 = document.getElementById("btn-ajout-1")
@@ -132,4 +132,14 @@ function fermer() {
     $("#formplante").parsley().reset()
     imodifier = null
     btnaj2.textContent = "+ Ajouter"
+}
+
+try {
+    const meteoData = await ville("Casablanca")
+    const latitude = meteoData.results[0].latitude
+    const longitude = meteoData.results[0].longitude
+    const currentWeather = await meteo(latitude, longitude)
+    console.log(currentWeather)
+} catch (error) {
+    console.error("Erreur lors de la récupération des données météorologiques :", error)
 }

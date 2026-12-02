@@ -33,7 +33,6 @@ export function filtresing(data) {
         } else if (tri.value === "quantitemoins") {
             resolt.sort((a, b) => b.quantity - a.quantity)
         }
-        console.log(resolt)
         affichercarts(resolt)
     }
     input.addEventListener("input", recherche)
