@@ -19,5 +19,3 @@ export async function meteo(latitude, longitude) {
     console.log(data)
     return data.current
 }
-ville("Casablanca")
-meteo(33.5731, -7.5898)

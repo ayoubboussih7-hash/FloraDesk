@@ -4,7 +4,7 @@ import { afficherlenobre, sumprimer, modifier } from "./afficher.js"
 import { filtresing } from "./filters.js"
 import { validation } from "./validation.js"
 import { meteo, ville } from "./weather.js"
-import { savegarder, recuperer } from "./storage.js"
+
 
 // getElements
 
@@ -42,15 +42,12 @@ btnaj1.disabled = true
 let data = []
 
 try {
-    const storedData = recuperer()
-    if (storedData !== null) {
-        data = storedData
-    } else {
-        const datae = await lesarticle()
-        data = datae.plants
-    }
+    const datae = await lesarticle()
+    data = datae.plants
+
     await new Promise((resolve) => setTimeout(resolve, 2000))
     btnaj1.disabled = false
+
 } catch (error) {
     messagetext.classList.remove("hidden")
     btnaj1.disabled = true
@@ -58,7 +55,6 @@ try {
 } finally {
     loader.classList.add("hidden")
 }
-
 
 // lisiners
 
@@ -105,7 +101,6 @@ formplante.addEventListener("submit", (e) => {
             plant.watering = ancienne.watering
             modifier(imodifier, data, plant)
         }
-        savegarder(data)
         afficher()
         fermer()
     } else {
@@ -121,7 +116,6 @@ conterner.addEventListener("click", (e) => {
     if (btn.classList.contains("supprimer")) {
         if (confirm("Voulez-vous supprimer cette plante ?")) {
             sumprimer(data, id)
-            savegarder(data)
             afficher()
         }
     } else if (btn.classList.contains("modifier")) {

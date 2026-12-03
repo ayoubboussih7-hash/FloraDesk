@@ -11,7 +11,7 @@ export function affichercarts(plants) {
             continue
         } else if (plant.quantity <= 5) {
             html += `
-        <article class ="border border-gray-200 rounded-xl overflow-hidden bg-white ahdow-sm hover:scale-108">
+        <article class="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm w-full md:hover:scale-105">
           <div class="relative">
              <img src="${plant.image}" alt="${plant.name}" class="w-full h-32 object-cover">
              <span class="absolute top-20 right-2 bg-green-100 rounded-full px-3 py-1 text-xs">${plant.category}</span>
@@ -41,7 +41,7 @@ export function affichercarts(plants) {
         </article>`
         } else {
             html += `
-        <article class ="border border-gray-200 rounded-xl overflow-hidden bg-white ahdow-sm hover:scale-108">
+        <article class="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm w-full md:hover:scale-105">
           <div class="relative">
              <img src="${plant.image}" alt="${plant.name}" class="w-full h-32 object-cover">
              <span class="absolute top-20 right-2 bg-green-100 rounded-full px-3 py-1 text-xs">${plant.category}</span>
