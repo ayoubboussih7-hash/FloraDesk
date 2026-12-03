@@ -60,7 +60,6 @@ GitHub : https://github.com/ayoubboussih7-hash/FloraDesk
 
 Jira : https://ayoubboussih7.atlassian.net/jira/software/projects/FLOR/boards/2
 
-Déploiement :
 
 Auteur
 
