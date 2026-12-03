@@ -1,5 +1,5 @@
 // imports
-import { lesarticle } from "./kpi.js"
+import { lesarticle } from "./API.js"
 import { afficherlenobre, sumprimer, modifier } from "./afficher.js"
 import { filtresing } from "./filters.js"
 import { validation } from "./validation.js"
@@ -34,7 +34,9 @@ const vent = document.getElementById("vent")
 const precipitation = document.getElementById("precipitation")
 const conseil = document.getElementById("conseil")
 
-// try catch 
+const burger = document.getElementById("burger")
+const menu = document.getElementById("menu")
+    // try catch 
 
 let imodifier = null
 loader.classList.remove("hidden")
@@ -64,6 +66,21 @@ btnaj1.addEventListener("click", () => {
 })
 btnsum.addEventListener("click", fermer)
 btn_annuler.addEventListener("click", fermer)
+
+burger.addEventListener("click", () => {
+    menu.classList.toggle("hidden")
+    menu.classList.toggle("flex")
+
+    if (menu.classList.contains("hidden")) {
+        burger.textContent = "☰"
+        burger.setAttribute("aria-expanded", "false")
+        burger.setAttribute("aria-label", "Ouvrir le menu")
+    } else {
+        burger.textContent = "✕"
+        burger.setAttribute("aria-expanded", "true")
+        burger.setAttribute("aria-label", "Fermer le menu")
+    }
+})
 
 // les function
 const recherche = filtresing(data)
