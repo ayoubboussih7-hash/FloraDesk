@@ -7,15 +7,20 @@ export async function ville(nomville) {
     if (!data.results || data.results.length === 0) {
         throw new Error("Aucun résultat trouvé pour la ville spécifiée.");
     }
-    console.log(data);
     return data
 }
 export async function meteo(latitude, longitude) {
-    const apikey = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation&timezone=auto`)
+    const apikey = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m&daily=precipitation_sum&forecast_days=1&timezone=auto`)
     if (!apikey.ok) {
         throw new Error("Erreur meteo lors de la récupération des données météorologiques.");
     }
     const data = await apikey.json();
-    console.log(data)
-    return data.current
+    console.log({
+        ...data.current,
+        precipitation: data.daily.precipitation_sum[0]
+    })
+    return {
+        ...data.current,
+        precipitation: data.daily.precipitation_sum[0]
+    }
 }
