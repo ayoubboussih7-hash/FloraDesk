@@ -117,7 +117,7 @@
             </div>
             <section id="plants-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 m-6 ">
             </section>
-            <section id="meteo" class="m-6 p-6 bg-green-50 rounded-2xl shadow-lg">
+            <section id="meteo" class="m-6 p-6 bg-green-50 rounded-2xl shadow-xl">
                 <h2 class="font-bold text-xl mb-5">
                     Meteo de la pepiniere
                 </h2>
@@ -154,9 +154,9 @@
                         </p>
                     </article>
                 </div>
-                <div class="bg-green-100 rounded-xl p-5 mt-5">
+                <div class="bg-green-100 rounded-xl p-5 mt-5 font-bold">
                     <h3 class="text-bold text-center">Conseil d'entretien</h3>
-                    <p id="conseil">Recherchez une ville pour obtenir des conseils.</p>
+                    <p class="text-center font-bold font-medium" id="conseil">Recherchez une ville pour obtenir des conseils.</p>
                 </div>
             </section>
         </main>
@@ -165,7 +165,7 @@
         <div class="bg-white rounded-xl p-6 w-220 h-155 mt-10 ml-90">
             <div class="h-10 flex justify-between items-center mb-8">
                 <p class="font-bold text-xl">Ajouter une plante</p>
-                <button id="btnsumprimer" class="font-bold text-red-500 hover:scale-120" id="close-settings" type="button">✕</button>
+                <button class="font-bold text-red-500 hover:scale-120" id="close-settings" type="button">✕</button>
             </div>
             <form id="formplante" class="flex flex-col gap-10" data-parsley-validate data-parsley-trigger="input">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
@@ -193,10 +193,10 @@
                     <div class="flex flex-col gap-3">
                         <label class="font-bold" for="">Exposition</label>
                         <select id="expositionform" class="border border-gray-200 rounded-lg w-70 h-13 shadow-lg px-4 focus:outline-none focus:border-green-900 focus:ring-2 focus:ring-green-100" required>
-                           <option disabled value="">Soleil / Mi-ombre / Ombre</option>
-                           <option value="Soleil">Soleil</option>
+                           <option value="Soleil">Plein Soleil</option>
                            <option value="Mi-ombre">Mi-ombre</option>
                            <option value="Ombre">Ombre</option>
+                           <option value="Lumière indirecte">Lumière indirecte</option>
                         </select>
                     </div>
                 </div>

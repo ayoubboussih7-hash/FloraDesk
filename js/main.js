@@ -4,10 +4,12 @@ import { afficherlenobre, sumprimer, modifier } from "./afficher.js"
 import { filtresing } from "./filters.js"
 import { validation } from "./validation.js"
 import { meteo, ville } from "./weather.js"
+import { savegarder, recuperer } from "./storage.js"
+
 // getElements
 
 const btnaj1 = document.getElementById("btn-ajout-1")
-const btnsum = document.getElementById("btnsumprimer")
+const btnsum = document.getElementById("close-settings")
 const btn_annuler = document.getElementById("btn-annuler")
 const btnaj2 = document.getElementById("btnajout2")
 const formular = document.getElementById("formular")
@@ -24,6 +26,14 @@ const conterner = document.getElementById("plants-container")
 const messagetext = document.getElementById("messageerror")
 const loader = document.getElementById("loader")
 
+const inputville = document.getElementById("ville")
+const btnmeteo = document.getElementById("btn-recherche")
+const nomville = document.getElementById("nomville")
+const temperature = document.getElementById("temperature")
+const vent = document.getElementById("vent")
+const precipitation = document.getElementById("precipitation")
+const conseil = document.getElementById("conseil")
+
 // try catch 
 
 let imodifier = null
@@ -32,8 +42,13 @@ btnaj1.disabled = true
 let data = []
 
 try {
-    const datae = await lesarticle()
-    data = datae.plants
+    const storedData = recuperer()
+    if (storedData !== null) {
+        data = storedData
+    } else {
+        const datae = await lesarticle()
+        data = datae.plants
+    }
     await new Promise((resolve) => setTimeout(resolve, 2000))
     btnaj1.disabled = false
 } catch (error) {
@@ -90,6 +105,7 @@ formplante.addEventListener("submit", (e) => {
             plant.watering = ancienne.watering
             modifier(imodifier, data, plant)
         }
+        savegarder(data)
         afficher()
         fermer()
     } else {
@@ -105,6 +121,7 @@ conterner.addEventListener("click", (e) => {
     if (btn.classList.contains("supprimer")) {
         if (confirm("Voulez-vous supprimer cette plante ?")) {
             sumprimer(data, id)
+            savegarder(data)
             afficher()
         }
     } else if (btn.classList.contains("modifier")) {
@@ -134,12 +151,42 @@ function fermer() {
     btnaj2.textContent = "+ Ajouter"
 }
 
-try {
-    const meteoData = await ville("Casablanca")
-    const latitude = meteoData.results[0].latitude
-    const longitude = meteoData.results[0].longitude
-    const currentWeather = await meteo(latitude, longitude)
-    console.log(currentWeather)
-} catch (error) {
-    console.error("Erreur lors de la récupération des données météorologiques :", error)
-}
+btnmeteo.addEventListener("click", async() => {
+    const nomVille = inputville.value.trim()
+    if (nomVille === "") {
+        conseil.textContent = "Veuillez entrer le nom d'une ville."
+        return
+    }
+    btnmeteo.textContent = "Recherche..."
+    btnmeteo.disabled = true
+    try {
+        const meteoData = await ville(nomVille)
+
+        const data = await meteo(meteoData.results[0].latitude, meteoData.results[0].longitude)
+
+        nomville.textContent = meteoData.results[0].name
+        temperature.textContent = `${data.temperature_2m} C`
+        vent.textContent = `${data.wind_speed_10m} km/h`
+        precipitation.textContent = `${data.precipitation} mm`
+        if (data.precipitation > 0) {
+            conseil.textContent = "Il pleut, pensez à protéger vos plantes "
+        } else if (data.temperature_2m > 30) {
+            conseil.textContent = "Arrosez les plantes tot le matin"
+        } else if (data.wind_speed_10m > 30) {
+            conseil.textContent = "Protégez vos plantes fragiles du vent"
+        } else if (data.temperature_2m <= 5) {
+            conseil.textContent = "Protegez vos plantes sensibles du froid"
+        } else {
+            conseil.textContent = "Conditions favorables pour les plantes"
+        }
+    } catch (error) {
+        conseil.textContent = error.message
+        nomville.textContent = "Meteo indisponible"
+        temperature.textContent = ">-- C"
+        vent.textContent = ">-- km/h"
+        precipitation.textContent = ">-- mm"
+    } finally {
+        btnmeteo.textContent = "Rechercher"
+        btnmeteo.disabled = false
+    }
+})
