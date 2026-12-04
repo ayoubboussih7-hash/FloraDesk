@@ -122,7 +122,7 @@ formplante.addEventListener("submit", (e) => {
             plant.id = imodifier
             plant.watering = ancienne.watering
             modifier(imodifier, data, plant)
-            alert("Plante modifiér avec succès !")
+            alert("Plante modifiée avec succès !")
         }
         afficher()
         fermer()
