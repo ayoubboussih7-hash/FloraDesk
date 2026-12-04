@@ -33,10 +33,12 @@ const temperature = document.getElementById("temperature")
 const vent = document.getElementById("vent")
 const precipitation = document.getElementById("precipitation")
 const conseil = document.getElementById("conseil")
+const form_titre = document.getElementById("form-title")
 
 const burger = document.getElementById("burger")
 const menu = document.getElementById("menu")
-    // try catch 
+
+// try catch 
 
 let imodifier = null
 loader.classList.remove("hidden")
@@ -46,7 +48,6 @@ let data = []
 try {
     const datae = await lesarticle()
     data = datae.plants
-
     await new Promise((resolve) => setTimeout(resolve, 2000))
     btnaj1.disabled = false
 
@@ -61,6 +62,7 @@ try {
 // lisiners
 
 btnaj1.addEventListener("click", () => {
+    form_titre.textContent = "Ajouter une plante"
     fermer()
     formular.classList.remove("hidden")
 })
@@ -83,6 +85,7 @@ burger.addEventListener("click", () => {
 })
 
 // les function
+
 const recherche = filtresing(data)
 
 function afficher() {
@@ -107,8 +110,10 @@ formplante.addEventListener("submit", (e) => {
             price: Number(prixform.value),
             image: urlform.value.trim()
         }
+        console.log(plant.id)
         if (imodifier === null) {
             data.push(plant)
+            alert("Plante ajoutée avec succès !")
         } else {
             let ancienne = data.find((p) => {
                 return p.id === imodifier
@@ -117,6 +122,7 @@ formplante.addEventListener("submit", (e) => {
             plant.id = imodifier
             plant.watering = ancienne.watering
             modifier(imodifier, data, plant)
+            alert("Plante modifiér avec succès !")
         }
         afficher()
         fermer()
@@ -136,6 +142,7 @@ conterner.addEventListener("click", (e) => {
             afficher()
         }
     } else if (btn.classList.contains("modifier")) {
+        form_titre.textContent = "Modifier une plante"
         let plant = data.find((p) => {
             return p.id === id
         })
@@ -165,6 +172,10 @@ function fermer() {
 btnmeteo.addEventListener("click", async() => {
     const nomVille = inputville.value.trim()
     if (nomVille === "") {
+        nomville.textContent = "Meteo indisponible"
+        temperature.textContent = ">-- C"
+        vent.textContent = ">-- km/h"
+        precipitation.textContent = ">-- mm"
         conseil.textContent = "Veuillez entrer le nom d'une ville."
         return
     }
